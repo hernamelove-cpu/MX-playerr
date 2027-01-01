@@ -478,7 +478,7 @@ object FolderListScreen : Screen {
       },
       topBar = {
         BrowserTopBar(
-          title = stringResource(xyz.mpv.rex.R.string.app_name),
+          title = "Folders",
           scrollBehavior = scrollBehavior,
           isInSelectionMode = selectionManager.isInSelectionMode,
           selectedCount = selectionManager.selectedCount,
@@ -632,6 +632,8 @@ object FolderListScreen : Screen {
               ToggleFloatingActionButton(
                 checked = isFabExpanded.value,
                 onCheckedChange = { /* handled by overlay */ },
+                containerColor = { androidx.compose.ui.graphics.Color(0xFF3D8BF2) },
+                containerCornerRadius = { 48.dp },
               ) {
                 val imageVector by remember {
                   derivedStateOf {
@@ -641,7 +643,8 @@ object FolderListScreen : Screen {
                 Icon(
                   painter = rememberVectorPainter(imageVector),
                   contentDescription = null,
-                  modifier = Modifier.animateIcon({ checkedProgress }),
+                  tint = androidx.compose.ui.graphics.Color.White,
+                  modifier = Modifier.animateIcon({ checkedProgress }, color = { androidx.compose.ui.graphics.Color.White }),
                 )
               }
 
@@ -980,7 +983,8 @@ private fun FolderListContent(
 ) {
   val showLoading = isLoading && !hasCompletedInitialLoad
 
-  ContentSurfaceContainer(navigationBarHeight = navigationBarHeight) {
+  // No rounded sheet behind the folders, like MX Player
+  xyz.mpv.rex.ui.browser.components.SectionedContentSurfaceContainer(navigationBarHeight = navigationBarHeight) {
     UnifiedExplorerContent(
       items = folders,
       isLoading = isLoading,
@@ -1006,7 +1010,7 @@ private fun FolderListContent(
       scrollTriggerKey = scrollTriggerKey,
       gridColumns = folderGridColumns,
       pinnedPaths = pinnedPaths,
-      useContentSurface = true,
+      useContentSurface = false,
     )
   }
 }

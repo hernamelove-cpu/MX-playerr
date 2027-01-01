@@ -24,13 +24,13 @@ class AppearancePreferences(
 ) {
 
   val darkMode = preferenceStore.getEnum("dark_mode", DarkMode.System)
-  val appTheme = preferenceStore.getEnum("app_theme", AppTheme.Default)
+  val appTheme = preferenceStore.getEnum("app_theme", AppTheme.MxBlue)
   val navigationMotionStyle = preferenceStore.getEnum("navigation_motion_style", MotionStyle.ExpressiveParallax)
   val themePreset = preferenceStore.getString("theme_preset", "Default")
   val settingsBadgeShape = preferenceStore.getString("settings_badge_shape", "SQUIRCLE")
   val appLanguage = preferenceStore.getString("app_language", "")
   val onboardingCompleted = preferenceStore.getBoolean("onboarding_completed", false)
-  val materialYou = preferenceStore.getBoolean("material_you", true)
+  val materialYou = preferenceStore.getBoolean("material_you", false)
   val amoledMode = preferenceStore.getBoolean("amoled_mode", false)
   val matchPlayerControlsToTheme = preferenceStore.getBoolean("match_player_controls_to_theme", false)
   val useSystemFont = preferenceStore.getBoolean("use_system_font", false)

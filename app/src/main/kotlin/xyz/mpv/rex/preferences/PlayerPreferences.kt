@@ -129,6 +129,8 @@ class PlayerPreferences(
   val useWavySeekbar = preferenceStore.getBoolean("use_wavy_seekbar", true)
   val bottomControlsBelowSeekbar = preferenceStore.getBoolean("bottom_controls_below_seekbar", true)
   val playbackControlsPosition = preferenceStore.getEnum("playback_controls_position", PlaybackControlsPosition.Bottom)
+  val playbackButtonSize = preferenceStore.getInt("playback_button_size", 1)
+  val playbackButtonGap = preferenceStore.getInt("playback_button_gap", 1)
   val showSeekBarWhenSeeking = preferenceStore.getBoolean("show_seekbar_when_seeking", false)
   val whiteSeekBar = preferenceStore.getBoolean("white_seekbar", true)
   val showSeekbarChapters = preferenceStore.getBoolean("show_seekbar_chapters", true)

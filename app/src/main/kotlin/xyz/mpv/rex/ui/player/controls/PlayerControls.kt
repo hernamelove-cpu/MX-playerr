@@ -1428,6 +1428,9 @@ fun PlayerControls(
                 horizontalBias = 0f
               },
         ) {
+          androidx.compose.foundation.layout.Column(
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp),
+          ) {
           LandscapeControlsRegion(
             region = if (isPortrait) LayoutRegion.PORTRAIT_TOP_LEFT else LayoutRegion.TOP_LEFT,
             nodes =
@@ -1439,6 +1442,23 @@ fun PlayerControls(
             context = regionContext,
             buttonSize = 38.dp,
           )
+            // MX Player style quick buttons under the title (landscape only)
+            if (!isPortrait) {
+              androidx.compose.foundation.layout.Row(
+                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp),
+              ) {
+                listOf(
+                  PlayerButton.VIDEO_FILTERS,
+                  PlayerButton.PLAYBACK_SPEED,
+                  PlayerButton.FRAME_NAVIGATION,
+                  PlayerButton.BACKGROUND_PLAYBACK,
+                  PlayerButton.SCREEN_ROTATION,
+                ).forEach { button ->
+                  regionContext.Render(button = button, isPortrait = false, buttonSize = 42.dp, interactive = true)
+                }
+              }
+            }
+          }
         }
 
         AnimatedVisibility(

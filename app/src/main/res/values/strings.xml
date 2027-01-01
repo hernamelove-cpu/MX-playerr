@@ -3234,4 +3234,5 @@
     <string name="shorts_pull_down_to_lock_speed">Pull down to lock %s speed</string>
     <!-- Shorts player hint while holding when speed is locked. %s is the speed, e.g. 2x. -->
     <string name="shorts_pull_down_to_unlock_speed">Pull down to unlock %s speed</string>
+    <string name="theme_mx_blue">MX Blue</string>
 </resources>

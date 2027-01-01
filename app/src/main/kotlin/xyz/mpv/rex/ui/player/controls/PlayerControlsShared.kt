@@ -183,17 +183,9 @@ fun RenderPlayerButton(
     PlayerButton.VIDEO_TITLE -> {
       val playlistModeEnabled = viewModel.hasPlaylistSupport()
 
-      // Long-press on the title opens that file's own info. It is the one thing you cannot reach
-      // from the playlist sheet, which is why it lives on the title rather than another button.
-      val openMediaInfo: (() -> Unit)? =
-        if (interactive) {
-          {
-            clickEvent()
-            onOpenSheet(Sheets.MediaInfo)
-          }
-        } else {
-          null
-        }
+      val activity = androidx.compose.ui.platform.LocalContext.current as? xyz.mpv.rex.ui.player.PlayerActivity
+      val openMenu = if (interactive) titleLongPressMenu(viewModel, onOpenSheet) else null
+      val openMediaInfo: (() -> Unit)? = openMenu?.let { open -> { clickEvent(); open() } }
 
       val titleInteractionSource = remember { MutableInteractionSource() }
 
@@ -210,9 +202,11 @@ fun RenderPlayerButton(
                     indication = ripple(
                       bounded = true,
                     ),
-                    enabled = playlistModeEnabled,
+                    enabled = true,
                     onClick = {
                       clickEvent()
+                      // Load the folder list first if it is not there yet
+                      if (!playlistModeEnabled) activity?.let { it.autoGeneratePlaylist(it.intent) }
                       onOpenSheet(Sheets.Playlist)
                     },
                     onLongClick = openMediaInfo,
@@ -264,9 +258,11 @@ fun RenderPlayerButton(
                     indication = ripple(
                       bounded = true,
                     ),
-                    enabled = playlistModeEnabled,
+                    enabled = true,
                     onClick = {
                       clickEvent()
+                      // Load the folder list first if it is not there yet
+                      if (!playlistModeEnabled) activity?.let { it.autoGeneratePlaylist(it.intent) }
                       onOpenSheet(Sheets.Playlist)
                     },
                     onLongClick = openMediaInfo,

@@ -96,11 +96,14 @@ fun FolderCard(
         customIcon ?: Icons.Filled.Folder,
         contentDescription = "Folder",
         modifier = if (isGridMode) {
-          Modifier.fillMaxWidth().aspectRatio(thumbnailAspectRatio).scale(1.2f)
+          Modifier.fillMaxWidth().aspectRatio(1.45f)
         } else {
           Modifier.size(thumbnailSize).scale(1.2f)
         },
-        tint = MaterialTheme.colorScheme.primary,
+        // MX Player style muted grey folders in grid view
+        tint = if (!isGridMode) MaterialTheme.colorScheme.primary
+        else if (MaterialTheme.colorScheme.background.red < 0.5f) Color(0xFF454D56)
+        else Color(0xFF9AA4AE),
       )
     },
     showThumbnailBackground = thumbnail != null,
@@ -121,15 +124,15 @@ fun FolderCard(
       if (uiSettings.showUnplayedOldVideoLabel && newVideoCount > 0) {
         Surface(
           shape = pillShape,
-          color = MaterialTheme.colorScheme.errorContainer,
-          contentColor = MaterialTheme.colorScheme.onErrorContainer,
+          color = Color(0xFFF4405F),
+          contentColor = Color.White,
           modifier = Modifier
             .align(Alignment.TopEnd)
             .padding(6.dp),
           shadowElevation = 2.dp,
         ) {
           Text(
-            text = "NEW $newVideoCount",
+            text = "$newVideoCount",
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
@@ -155,6 +158,15 @@ fun FolderCard(
       }
     },
     infoContent = {
+      if (isGridMode && totalCount > 0) {
+        Text(
+          text = if (totalCount == 1) "1 video" else "$totalCount videos",
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          textAlign = TextAlign.Center,
+          modifier = Modifier.weight(1f),
+        )
+      }
       if (!isGridMode && showFolderPath && parentPath.isNotEmpty()) {
         Text(
           parentPath,

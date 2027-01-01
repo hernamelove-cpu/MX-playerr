@@ -80,7 +80,7 @@ fun FolderCard(
   val totalCount = folder.activeCount(showAudioFiles)
   val totalSize = folder.activeSize(showAudioFiles)
   val totalDuration = folder.activeDuration(showAudioFiles)
-  val countLabel = if (totalCount == 1) "1 Item" else "$totalCount Items"
+  val countLabel = if (totalCount == 1) "1 video" else "$totalCount videos"
   val maxLines = if (uiSettings.unlimitedNameLines) Int.MAX_VALUE else 2
   val parentPath = folder.path.substringBeforeLast("/", folder.path)
 
@@ -100,7 +100,7 @@ fun FolderCard(
         } else {
           Modifier.size(thumbnailSize).scale(1.2f)
         },
-        tint = MaterialTheme.colorScheme.secondary.copy(alpha = 0.5f),
+        tint = MaterialTheme.colorScheme.primary,
       )
     },
     showThumbnailBackground = thumbnail != null,
@@ -129,7 +129,7 @@ fun FolderCard(
           shadowElevation = 2.dp,
         ) {
           Text(
-            text = newVideoCount.toString(),
+            text = "NEW $newVideoCount",
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
@@ -171,9 +171,6 @@ fun FolderCard(
       }
       if (totalCount > 0) {
         MediaMetadataChip(text = countLabel)
-      }
-      if (uiSettings.showSizeChip && totalSize > 0) {
-        MediaMetadataChip(text = MediaFormatter.formatFileSize(totalSize))
       }
       if (uiSettings.showTotalDurationChip && totalDuration > 0) {
         MediaMetadataChip(text = MediaFormatter.formatDuration(totalDuration))

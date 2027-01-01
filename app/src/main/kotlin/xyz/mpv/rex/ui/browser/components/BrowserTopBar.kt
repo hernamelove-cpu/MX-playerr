@@ -233,7 +233,7 @@ private fun NormalTopBar(
   // Compact headers use the plain top bar, which has no expanded form to grow or shrink, so the
   // list scrolls exactly as before and the title simply never enlarges.
   val compactHeaders by preferences.compactListHeaders.collectAsState()
-  val useLargeHeader = scrollBehavior != null && !compactHeaders
+  val useLargeHeader = title != "Folders" && (scrollBehavior != null && !compactHeaders)
   val darkTheme = isSystemInDarkTheme()
   val themeTransition = LocalThemeTransitionState.current
   val coroutineScope = rememberCoroutineScope()
@@ -328,7 +328,7 @@ private fun NormalTopBar(
           MaterialTheme.typography.headlineSmall
         },
       fontWeight = FontWeight.ExtraBold,
-      color = MaterialTheme.colorScheme.primary,
+      color = if (title == "Folders") MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
       maxLines = 1,
       overflow = TextOverflow.Ellipsis,
       modifier =

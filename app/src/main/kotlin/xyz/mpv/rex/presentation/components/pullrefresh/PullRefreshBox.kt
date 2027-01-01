@@ -4,9 +4,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,8 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -83,34 +78,15 @@ fun PullRefreshBox(
   // Tracks active refresh to cancel previous jobs on rapid pulls.
   val activeJob = remember { mutableStateOf<Job?>(null) }
 
-  // Sample header state at the beginning of each touch gesture.
-  // If the header is collapsed (heightOffset < -1f) when the gesture starts,
-  // this gesture will expand the header and NOT trigger pull-to-refresh.
-  // Pull-to-refresh will only be allowed on the next gesture once the header is fully expanded.
-  var gestureAllowsRefresh by remember {
-    mutableStateOf(headerScrollState == null || headerScrollState.heightOffset >= -1f)
-  }
-
-  val pointerModifier = if (headerScrollState == null) {
-    Modifier
-  } else {
-    Modifier.pointerInput(headerScrollState) {
-      awaitEachGesture {
-        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-        gestureAllowsRefresh = headerScrollState.heightOffset >= -1f
-        waitForUpOrCancellation()
-        gestureAllowsRefresh = headerScrollState.heightOffset >= -1f
-      }
-    }
-  }
-
   val isHeaderExpanded by remember(headerScrollState) {
     derivedStateOf {
       headerScrollState == null || headerScrollState.heightOffset >= -1f
     }
   }
 
-  val pullRefreshEnabled = enabled && gestureAllowsRefresh && isHeaderExpanded
+  // Let the lazy list receive vertical drags directly. The pull-to-refresh
+  // nested-scroll connection handles refresh without a parallel pointer detector.
+  val pullRefreshEnabled = enabled && isHeaderExpanded
 
   // Max pixel offset the indicator travels down.
   val maxTranslationPx = with(density) { refreshThreshold.toPx() }
@@ -133,7 +109,6 @@ fun PullRefreshBox(
   Box(
     modifier = modifier
       .clipToBounds()
-      .then(pointerModifier)
       .pullToRefresh(
         isRefreshing = isRefreshing.value,
         state = state,

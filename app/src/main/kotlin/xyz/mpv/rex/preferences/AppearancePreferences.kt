@@ -39,7 +39,7 @@ class AppearancePreferences(
    * Legacy "hide control backgrounds" flag. It stays the canonical boolean so the More sheet and the
    * Settings switch keep working unchanged; [controlStyle] mirrors it as `showBackground = !value`.
    */
-  val hidePlayerButtonsBackground = preferenceStore.getBoolean("hide_player_buttons_background", false)
+  val hidePlayerButtonsBackground = preferenceStore.getBoolean("hide_player_buttons_background", true)
 
   /** Shape/opacity/border style applied to every player control surface. */
   val controlStyle: Preference<ControlStyle> =
@@ -282,19 +282,19 @@ class AppearancePreferences(
   val topRightControls =
     preferenceStore.getString(
       "top_right_controls",
-      "VIDEO_QUALITY,CURRENT_CHAPTER,DECODER,AUDIO_TRACK,SUBTITLES,MORE_OPTIONS",
+      "AUDIO_TRACK,SUBTITLES,DECODER,MORE_OPTIONS",
     )
 
   val bottomRightControls =
     preferenceStore.getString(
       "bottom_right_controls",
-      "PICTURE_IN_PICTURE,ASPECT_RATIO",
+      "ASPECT_RATIO,PICTURE_IN_PICTURE",
     )
 
   val bottomLeftControls =
     preferenceStore.getString(
       "bottom_left_controls",
-      "LOCK_CONTROLS,BACKGROUND_PLAYBACK,SCREEN_ROTATION,PLAYBACK_SPEED,REPEAT_MODE,SHUFFLE,AB_LOOP",
+      "LOCK_CONTROLS",
     )
 
   val portraitBottomControls =

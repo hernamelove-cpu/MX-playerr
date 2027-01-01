@@ -35,6 +35,17 @@ enum class AppTheme(
     backgroundLight = Color(0xFFF9F9FF),
     backgroundDark = Color(0xFF111318),
   ),
+  MxBlue(
+    titleRes = R.string.theme_mx_blue,
+    primaryLight = Color(0xFF1976D2),
+    primaryDark = Color(0xFF3B9EFF),
+    secondaryLight = Color(0xFF455A64),
+    secondaryDark = Color(0xFFB0BEC5),
+    tertiaryLight = Color(0xFF00838F),
+    tertiaryDark = Color(0xFF4DD0E1),
+    backgroundLight = Color(0xFFFFFFFF),
+    backgroundDark = Color(0xFF101418),
+  ),
   Dynamic(
     titleRes = R.string.theme_dynamic,
     primaryLight = Color(0xFF6750A4),

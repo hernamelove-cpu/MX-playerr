@@ -158,7 +158,7 @@ fun BaseMediaCard(
         label = "cardCornerRadius"
     )
     val cardShape = shape ?: RoundedCornerShape(animatedCornerRadius)
-    val thumbnailShape = RoundedCornerShape(14.dp)
+    val thumbnailShape = RoundedCornerShape(5.dp)
 
     Card(
         modifier = modifier
@@ -199,7 +199,7 @@ fun BaseMediaCard(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .then(if (gridColumns == 1) Modifier.padding(horizontal = 8.dp, vertical = 6.dp) else Modifier.padding(4.dp)),
+                    .then(if (gridColumns == 1) Modifier.padding(horizontal = 8.dp, vertical = 6.dp) else Modifier.padding(horizontal = 3.dp, vertical = 5.dp)),
                 horizontalAlignment = Alignment.Start,
             ) {
                 // Thumbnail Box
@@ -292,13 +292,13 @@ fun BaseMediaCard(
                     overlayContent?.invoke(this)
                 }
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 val shouldHighlight = isRecentlyPlayed && !isWatched
                 // Title
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = when {
                         shouldHighlight -> MaterialTheme.colorScheme.primary.copy(alpha = 0.9f)
                         isWatched -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)

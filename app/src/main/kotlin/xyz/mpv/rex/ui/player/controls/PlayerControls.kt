@@ -1,5 +1,8 @@
 package xyz.mpv.rex.ui.player.controls
 
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import xyz.mpv.rex.utils.storage.FileTypeUtils
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
@@ -1207,7 +1210,26 @@ fun PlayerControls(
               fallback.nodes
             }
           val run = isPlaybackControlsAtBottom
-          RegionRenderer(
+          val scaleStep by playerPreferences.playbackButtonSize.collectAsState()
+          val spreadStep by playerPreferences.playbackButtonGap.collectAsState()
+          if (!isPortrait) {
+            val scale = listOf(1.2f, 1.5f, 1.8f)[scaleStep.coerceIn(0, 2)]
+            val gap = listOf(32.dp, 64.dp, 96.dp)[spreadStep.coerceIn(0, 2)]
+            val visible = regionContext.rememberButtonVisibility(false)
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              xyz.mpv.rex.preferences.RegionLayout(centerNodes).allButtons().filter(visible).forEach { button ->
+                Box(Modifier.width(48.dp * scale).height(48.dp), contentAlignment = Alignment.Center) {
+                  Box(Modifier.graphicsLayer(scaleX = scale, scaleY = scale)) {
+                    regionContext.Render(button = button, isPortrait = false, buttonSize = 48.dp, interactive = true)
+                  }
+                }
+              }
+            }
+          } else RegionRenderer(
             region = centerRegion,
             nodes = centerNodes,
             isPortrait = isPortrait,
@@ -1444,9 +1466,11 @@ fun PlayerControls(
           )
             // MX Player style quick buttons under the title (landscape only)
             if (!isPortrait) {
-              androidx.compose.foundation.layout.Row(
-                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp),
-              ) {
+              var showMore by remember { mutableStateOf(false) }
+              val sizeStep by playerPreferences.playbackButtonSize.collectAsState()
+              val gapStep by playerPreferences.playbackButtonGap.collectAsState()
+              val position by playerPreferences.playbackControlsPosition.collectAsState()
+              Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 listOf(
                   PlayerButton.VIDEO_FILTERS,
                   PlayerButton.PLAYBACK_SPEED,
@@ -1455,6 +1479,46 @@ fun PlayerControls(
                   PlayerButton.SCREEN_ROTATION,
                 ).forEach { button ->
                   regionContext.Render(button = button, isPortrait = false, buttonSize = 42.dp, interactive = true)
+                }
+                xyz.mpv.rex.ui.player.controls.components.ControlsButton(
+                  icon = if (showMore) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                  onClick = { showMore = !showMore },
+                  modifier = Modifier.size(42.dp),
+                )
+              }
+              if (showMore) {
+                Row(
+                  modifier = Modifier.horizontalScroll(rememberScrollState()),
+                  horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                  listOf(
+                    PlayerButton.SLEEP_TIMER,
+                    PlayerButton.AB_LOOP,
+                    PlayerButton.REPEAT_MODE,
+                    PlayerButton.SHUFFLE,
+                    PlayerButton.VIDEO_ZOOM,
+                    PlayerButton.MIRROR,
+                    PlayerButton.BOOKMARKS_CHAPTERS,
+                    PlayerButton.AMBIENT_MODE,
+                  ).forEach { button ->
+                    regionContext.Render(button = button, isPortrait = false, buttonSize = 42.dp, interactive = true)
+                  }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                  val names = listOf("Small", "Medium", "Large")
+                  val gaps = listOf("Narrow", "Wide", "Widest")
+                  androidx.compose.material3.TextButton(
+                    onClick = { playerPreferences.playbackButtonSize.set((sizeStep + 1) % 3) },
+                  ) { Text("Size: ${names[sizeStep.coerceIn(0, 2)]}", color = Color.White) }
+                  androidx.compose.material3.TextButton(
+                    onClick = { playerPreferences.playbackButtonGap.set((gapStep + 1) % 3) },
+                  ) { Text("Gap: ${gaps[gapStep.coerceIn(0, 2)]}", color = Color.White) }
+                  androidx.compose.material3.TextButton(
+                    onClick = {
+                      val all = PlaybackControlsPosition.values()
+                      playerPreferences.playbackControlsPosition.set(all[(position.ordinal + 1) % all.size])
+                    },
+                  ) { Text("Place: ${position.name}", color = Color.White) }
                 }
               }
             }

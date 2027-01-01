@@ -127,7 +127,7 @@ class PlayerPreferences(
   val playInMiniPlayerDirectly = preferenceStore.getBoolean("play_in_mini_player_directly", false)
 
   val useWavySeekbar = preferenceStore.getBoolean("use_wavy_seekbar", true)
-  val bottomControlsBelowSeekbar = preferenceStore.getBoolean("bottom_controls_below_seekbar", false)
+  val bottomControlsBelowSeekbar = preferenceStore.getBoolean("bottom_controls_below_seekbar", true)
   val playbackControlsPosition = preferenceStore.getEnum("playback_controls_position", PlaybackControlsPosition.Bottom)
   val showSeekBarWhenSeeking = preferenceStore.getBoolean("show_seekbar_when_seeking", false)
   val whiteSeekBar = preferenceStore.getBoolean("white_seekbar", true)

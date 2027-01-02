@@ -105,6 +105,7 @@ fun BaseMediaCard(
     thumbnailIcon: @Composable (() -> Unit)? = null,
     onClick: () -> Unit,
     onLongClick: (() -> Unit)? = null,
+    onMore: (() -> Unit)? = null,
     onThumbClick: (() -> Unit)? = null,
     isSelected: Boolean = false,
     isRecentlyPlayed: Boolean = false,
@@ -295,10 +296,11 @@ fun BaseMediaCard(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 val shouldHighlight = isRecentlyPlayed && !isWatched
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                 // Title
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = if (onMore != null) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleMedium,
                     color = when {
                         shouldHighlight -> MaterialTheme.colorScheme.primary.copy(alpha = 0.9f)
                         isWatched -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
@@ -308,9 +310,18 @@ fun BaseMediaCard(
                     overflow = TextOverflow.Ellipsis,
                     textAlign = titleTextAlign,
                     fontWeight = if (shouldHighlight) FontWeight.Black else FontWeight.Normal,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.weight(1f)
                 )
-                
+                    if (onMore != null) {
+                        Text(
+                            text = "⋮",
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.clickable { onMore() }.padding(horizontal = 6.dp),
+                        )
+                    }
+                }
+
                 // Extra info row (if any)
                 if (infoContent != null) {
                     Row(

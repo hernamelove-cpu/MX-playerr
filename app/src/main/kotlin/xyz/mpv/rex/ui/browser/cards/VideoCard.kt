@@ -150,6 +150,8 @@ fun VideoCard(
     },
     onClick = onClick,
     onLongClick = onLongClick,
+    // The three dots select the video, which shows its actions
+    onMore = onLongClick,
     onThumbClick = onThumbClick,
     isSelected = isSelected,
     isRecentlyPlayed = isRecentlyPlayed,
@@ -180,21 +182,39 @@ fun VideoCard(
           )
         }
       }
-      // Duration overlay
-      Surface(
-        shape = pillShape,
-        color = Color.Black.copy(alpha = 0.72f),
-        contentColor = Color.White,
-        modifier = Modifier
-          .align(Alignment.BottomEnd)
-          .padding(6.dp),
+      // MX Player style badges: green SRT, then the duration
+      androidx.compose.foundation.layout.Row(
+        modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp),
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp),
       ) {
-        Text(
-          text = video.durationFormatted,
-          style = MaterialTheme.typography.labelSmall,
-          fontWeight = FontWeight.Medium,
-          modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
-        )
+        if (showSubtitleIndicator && video.subtitleIndicatorReady &&
+          (video.hasEmbeddedSubtitles || video.matchingExternalSubtitleFormats.isNotEmpty())
+        ) {
+          Surface(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
+            color = Color(0xFF3DDC84),
+            contentColor = Color.White,
+          ) {
+            Text(
+              text = "SRT",
+              style = MaterialTheme.typography.labelSmall,
+              fontWeight = FontWeight.Bold,
+              modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+            )
+          }
+        }
+        Surface(
+          shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
+          color = Color.Black.copy(alpha = 0.72f),
+          contentColor = Color.White,
+        ) {
+          Text(
+            text = video.durationFormatted,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+          )
+        }
       }
       if (isPinned) {
         PinBadge(modifier = Modifier.align(Alignment.BottomStart).padding(6.dp))

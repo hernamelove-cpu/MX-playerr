@@ -178,6 +178,9 @@ fun FolderCard(
       }
     },
     chipsContent = if (isGridMode) null else ({
+      if (uiSettings.showSizeChip && totalSize > 0) {
+        MediaMetadataChip(text = MediaFormatter.formatFileSize(totalSize))
+      }
       if (customChipContent != null) {
         customChipContent()
       }

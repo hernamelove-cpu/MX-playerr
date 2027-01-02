@@ -1467,6 +1467,12 @@ fun PlayerControls(
             // MX Player style quick buttons under the title (landscape only)
             if (!isPortrait) {
               var showMore by remember { mutableStateOf(false) }
+              val fxContext = androidx.compose.ui.platform.LocalContext.current
+              // Re-apply saved audio effects when a video is opened
+              androidx.compose.runtime.LaunchedEffect(Unit) {
+                kotlinx.coroutines.delay(1500)
+                AudioFx.apply(fxContext)
+              }
               val sizeStep by playerPreferences.playbackButtonSize.collectAsState()
               val gapStep by playerPreferences.playbackButtonGap.collectAsState()
               val position by playerPreferences.playbackControlsPosition.collectAsState()
@@ -1519,6 +1525,9 @@ fun PlayerControls(
                       playerPreferences.playbackControlsPosition.set(all[(position.ordinal + 1) % all.size])
                     },
                   ) { Text("Place: ${position.name}", color = Color.White) }
+                  androidx.compose.material3.TextButton(
+                    onClick = { AudioFx.show(fxContext) },
+                  ) { Text("Audio FX", color = Color.White) }
                 }
               }
             }

@@ -101,11 +101,13 @@ import org.koin.compose.koinInject
  * Screens call this instead of `scrollBehavior.nestedScrollConnection`, so the preference is read in
  * one place and the two always agree.
  */
+private const val LARGE_HEADERS = false
+
 @Composable
 fun rememberHeaderNestedScroll(behavior: TopAppBarScrollBehavior?): NestedScrollConnection {
   val preferences = koinInject<AppearancePreferences>()
   val compactHeaders by preferences.compactListHeaders.collectAsState()
-  return if (behavior != null && !compactHeaders) {
+  return if (behavior != null && !compactHeaders && LARGE_HEADERS) {
     behavior.nestedScrollConnection
   } else {
     remember { object : NestedScrollConnection {} }
@@ -233,7 +235,7 @@ private fun NormalTopBar(
   // Compact headers use the plain top bar, which has no expanded form to grow or shrink, so the
   // list scrolls exactly as before and the title simply never enlarges.
   val compactHeaders by preferences.compactListHeaders.collectAsState()
-  val useLargeHeader = title != "Folders" && (scrollBehavior != null && !compactHeaders)
+  val useLargeHeader = false
   val darkTheme = isSystemInDarkTheme()
   val themeTransition = LocalThemeTransitionState.current
   val coroutineScope = rememberCoroutineScope()
@@ -328,7 +330,7 @@ private fun NormalTopBar(
           MaterialTheme.typography.headlineSmall
         },
       fontWeight = FontWeight.ExtraBold,
-      color = if (title == "Folders") MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
+      color = MaterialTheme.colorScheme.onSurface,
       maxLines = 1,
       overflow = TextOverflow.Ellipsis,
       modifier =

@@ -565,6 +565,8 @@ data class VideoListScreen(
                     ToggleFloatingActionButton(
                       checked = isFabExpanded.value,
                       onCheckedChange = { /* handled by overlay */ },
+                      containerColor = { androidx.compose.ui.graphics.Color(0xFF3D8BF2) },
+                      containerCornerRadius = { 48.dp },
                     ) {
                       val imageVector by remember {
                         derivedStateOf {
@@ -574,7 +576,7 @@ data class VideoListScreen(
                       Icon(
                         painter = rememberVectorPainter(imageVector),
                         contentDescription = null,
-                        modifier = Modifier.animateIcon({ checkedProgress }),
+                        modifier = Modifier.animateIcon({ checkedProgress }, color = { androidx.compose.ui.graphics.Color.White }),
                       )
                     }
                     Box(
@@ -917,7 +919,7 @@ fun VideoListContent(
     }
   }
 
-  ContentSurfaceContainer(
+  xyz.mpv.rex.ui.browser.components.SectionedContentSurfaceContainer(
     navigationBarHeight = xyz.mpv.rex.ui.browser.LocalNavigationBarHeight.current,
     modifier = modifier,
   ) {
@@ -953,7 +955,7 @@ fun VideoListContent(
       listState = listState,
       gridState = gridState,
       pinnedPaths = pinnedPaths,
-      useContentSurface = true,
+      useContentSurface = false,
     )
   }
 }

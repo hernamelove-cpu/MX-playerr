@@ -500,7 +500,34 @@ fun PlayerSheets(
 
     Sheets.Playlist -> {
       // Refresh playlist items when sheet is shown
+      val listContext = androidx.compose.ui.platform.LocalContext.current
       LaunchedEffect(Unit) {
+        // No folder list yet: build it from the playing file's folder, or say why that failed
+        if (!viewModel.hasPlaylistSupport()) {
+          val uri = viewModel.currentPlaybackUri()
+          val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching {
+              val path = if (uri?.scheme == "content") {
+                listContext.contentResolver.query(uri, arrayOf(android.provider.MediaStore.MediaColumns.DATA), null, null, null)
+                  ?.use { if (it.moveToFirst()) it.getString(0) else null }
+              } else {
+                uri?.path
+              }
+              val current = java.io.File(path!!)
+              val files = current.parentFile!!.listFiles()!!
+                .filter { it.isFile && xyz.mpv.rex.utils.storage.FileTypeUtils.isVideoFile(it) }
+                .sortedBy { it.name.lowercase() }
+              val index = files.indexOfFirst { it.absolutePath == current.absolutePath }
+              if (index < 0) null else files.map { android.net.Uri.fromFile(it) } to index
+            }.getOrNull()
+          }
+          if (found == null) {
+            android.widget.Toast.makeText(listContext, "Can't read this video's folder: ${uri?.scheme}", android.widget.Toast.LENGTH_LONG).show()
+            onDismissRequest()
+            return@LaunchedEffect
+          }
+          viewModel.playlistManager.setPlaylist(items = found.first, index = found.second)
+        }
         viewModel.refreshPlaylistItems()
       }
 

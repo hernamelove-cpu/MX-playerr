@@ -118,7 +118,7 @@ class BrowserPreferences(
   val folderGridColumnsPortrait = preferenceStore.getInt("folder_grid_columns_portrait", if (isTablet) 4 else 3)
   val folderGridColumnsLandscape = preferenceStore.getInt("folder_grid_columns_landscape", 5)
 
-  val videoGridColumnsPortrait = preferenceStore.getInt("video_grid_columns_portrait", if (isTablet) 4 else 2)
+  val videoGridColumnsPortrait = preferenceStore.getInt("video_grid_columns_portrait_mx", if (isTablet) 4 else 2)
   val videoGridColumnsLandscape = preferenceStore.getInt("video_grid_columns_landscape", 4)
 
   // Visibility preferences for video card chips
